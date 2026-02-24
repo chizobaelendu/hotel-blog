@@ -1,0 +1,110 @@
+<!--
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Hotel</title>
+</head>
+
+<body>
+-->    
+
+    <% layout("layouts/boilerplate.ejs") %>
+    <title>Hotel Update</title>
+    <main class="container">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <h1 class="text-center text-white">Update <%= hotel.name %></h1>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <form action="/hotels/<%= hotel._id %>/edit?_method=PUT" method="post" novalidate class="needs-validation text-white" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="<%= hotel.name %>" required>
+                        <div class="valid-feedback">
+                            Looks good!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" id="location" name="location" class="form-control" placeholder="<%= hotel.location %>" required>
+                        <div class="valid-feedback">
+                            Looks good!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price (/night)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" name="price" class="form-control" id="price" placeholder="<%= hotel.price %>" aria-label="Amount (to the nearest dollar)" required>
+                        </div>
+                        <div class="valid-feedback">
+                            Looks good!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea type="text" id="description" name="description" class="form-control" placeholder="<%= hotel.description %>" required></textarea>
+                        <div class="valid-feedback">
+                            Looks good!
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="images" class="form-label">Add More Image(s)</label>
+                        <div class="input-group custom-file">
+                            <input name="images" type="file" class="form-control" id="images" multiple>
+                            <label class="input-group-text custom-file-label" for="images">Browse</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <% hotel.images.forEach( (image, index) => { %>
+                            <img src="<%= image.thumbnail %>" class="img-thumbnail mb-3" alt="">
+                            <div class="form-check-inline">
+                                <input type="checkbox" id="<%= index %>" name="deleteImages[]" value="<%= image.filename %>">
+                            </div>
+                            <label for="<%= index %>">Delete?</label>
+                        <% }) %>
+                    </div>
+                    <div>
+                        <button class="btn btn-light bg-primary mb-3">Update</button>
+                    </div>
+                </form>
+                <a href="/hotels/<%= hotel._id %>" class="text-white">Back To Hotel</a>
+            </div>
+        </div>
+    </main>
+
+    <!--
+    <script>
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+        (function () {
+        'use strict'
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        var forms = document.querySelectorAll('.needs-validation')
+
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+                }
+
+                form.classList.add('was-validated')
+            }, false)
+            })
+        })()
+    </script>
+-->
+
+<!--    
+</body>
+
+</html>
+-->
