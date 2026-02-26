@@ -23,10 +23,11 @@ const userRoutes = require("./routes/users.js");
 const User = require("./models/user.js");
 
 const app = express();
-const port = 8080;
+const port = process.env.PORT;
 
-const mongodbUrl = "mongodb+srv://zoba:zoba@cluster0.tymszls.mongodb.net/?appName=Cluster0";
+const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
 
+//const mongodbUrl = "mongodb+srv://zoba:zoba@cluster0.tymszls.mongodb.net/?appName=Cluster0";
 //const mongodbUrl = "mongodb://localhost:27017/hotelapp";
 mongoose.connect(mongodbUrl , {
     useNewUrlParser: true,
