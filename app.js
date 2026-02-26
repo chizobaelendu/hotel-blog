@@ -23,7 +23,7 @@ const userRoutes = require("./routes/users.js");
 const User = require("./models/user.js");
 
 const app = express();
-const port = process.env.PORT;
+const port = process.env.PORT || 3030;
 
 const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
 
