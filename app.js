@@ -3,6 +3,7 @@ if( process.env.NODE_ENV !== "production" ) {
     dotenv.config();
 }
 
+require("node:dns/promises").setServers(["8.8.8.8"]);
 const express = require("express");
 const mongoose = require("mongoose");
 const methodOverride = require('method-override');
@@ -27,7 +28,6 @@ const port = process.env.PORT || 3030;
 
 const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
 
-//const mongodbUrl = "mongodb+srv://zoba:zoba@cluster0.tymszls.mongodb.net/?appName=Cluster0";
 //const mongodbUrl = "mongodb://localhost:27017/hotelapp";
 mongoose.connect(mongodbUrl , {
     useNewUrlParser: true,
