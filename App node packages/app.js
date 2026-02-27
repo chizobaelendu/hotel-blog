@@ -13,7 +13,7 @@ const passport = require("passport");
 const passportLocalStrategy = require("passport-local");
 const mongoSanitize = require('express-mongo-sanitize');
 const helmet = require("helmet");
-const mongodbSessionStore = require('connect-mongo');
+const MongoStore = require('connect-mongo');
 //const path = require('path');
 
 const ExpressError = require("./utilities/ExpressError.js");
@@ -23,11 +23,12 @@ const userRoutes = require("./routes/users.js");
 const User = require("./models/user.js");
 
 const app = express();
-const port = 8080;
+const port = process.env.PORT || 3030;
 
-const mongodbUrl = "mongodb+srv://zoba:zoba@cluster0.tymszls.mongodb.net/?appName=Cluster0";
+const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
 
-// "mongodb://localhost:27017/hotelapp"
+//const mongodbUrl = "mongodb+srv://zoba:zoba@cluster0.tymszls.mongodb.net/?appName=Cluster0";
+//const mongodbUrl = "mongodb://localhost:27017/hotelapp";
 mongoose.connect(mongodbUrl , {
     useNewUrlParser: true,
     //Deprecated
@@ -123,14 +124,14 @@ app.use( helmet({
 
 /*
 Alternative approach to mongoDB session store configuration
-const store = new mongodbSessionStore({
+const store = new MongoStore({
     mongoUrl: mongodbUrl, //mongoUrl property must be specified
     secret: "thisshouldbeabettersecret!",
     touchAfter: 24 * 60 * 60
 });
 */
 
-const store =  mongodbSessionStore.create({
+const store =  MongoStore.create({
     mongoUrl: mongodbUrl, //mongoUrl property must be specified
     secret: "thisshouldbeabettersecret!",
     touchAfter: 24 * 60 * 60
