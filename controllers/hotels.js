@@ -1,5 +1,5 @@
 const Hotel = require("../models/hotel.js");
-const { cloudinary } = require("../cloudinary/cloudinaryindex.js");
+const { cloudinary } = require("../cloudinary/cloudinaryIndex.js");
 const mapBoxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapBoxToken = process.env.MAPBOX_TOKEN;
 const geocoder = mapBoxGeocoding({ accessToken: mapBoxToken });
