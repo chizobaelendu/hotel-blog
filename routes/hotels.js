@@ -8,19 +8,20 @@ const { cloudinaryStorage } = require("../cloudinary/cloudinaryIndex.js");
 const router = express.Router();
 const multer  = require('multer');
 const upload = multer({ storage: cloudinaryStorage });
+const isTheAdmin = require("../middlewares/isTheAdmin.js"); //Newly introduced Admin feature
 
 router.get("/", catchAsyncFunc( hotels.renderHotelIndexPage ));
 
 router.route("/new")
-    .get(isLoggedIn, hotels.renderHotelNewForm )
-    .post(isLoggedIn, upload.array("images"), validateHotelWithJoi, catchAsyncFunc( hotels.createNewHotel ));
+    .get(isLoggedIn, isTheAdmin, hotels.renderHotelNewForm )
+    .post(isLoggedIn, isTheAdmin, upload.array("images"), validateHotelWithJoi, catchAsyncFunc( hotels.createNewHotel ));
 
 router.get("/:hotelId", catchAsyncFunc( hotels.renderHotelShowPage ));
 
 router.route("/:hotelId/edit")
-    .get(isLoggedIn, isTheHotelCreator, catchAsyncFunc( hotels.renderHotelEditForm ))
-    .put(isLoggedIn, isTheHotelCreator, upload.array("images"), validateHotelWithJoi, catchAsyncFunc( hotels.editHotel ));
+    .get(isLoggedIn, isTheAdmin, isTheHotelCreator, catchAsyncFunc( hotels.renderHotelEditForm ))
+    .put(isLoggedIn, isTheAdmin, isTheHotelCreator, upload.array("images"), validateHotelWithJoi, catchAsyncFunc( hotels.editHotel ));
 
-router.delete("/:hotelId/delete", isLoggedIn, isTheHotelCreator, catchAsyncFunc( hotels.deleteHotel ));
+router.delete("/:hotelId/delete", isLoggedIn, isTheAdmin, isTheHotelCreator, catchAsyncFunc( hotels.deleteHotel ));
 
 module.exports = router;

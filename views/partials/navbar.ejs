@@ -15,9 +15,11 @@
           <li class="nav-item">
             <a class="nav-link" href="/hotels">Hotels</a>
           </li>
+          <% if( loggedInUser && (loggedInUser.username === admin) ) { %>
           <li class="nav-item">
             <a class="nav-link" href="/hotels/new">New Hotel</a>
           </li>
+          <% } %>
         </ul>
 
         <ul class="navbar-nav">

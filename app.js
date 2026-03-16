@@ -169,6 +169,7 @@ app.use( (req, res, next)=> {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.loggedInUser = req.user;
+    res.locals.admin = process.env.ADMINUSERNAME;
     next();
 });
 

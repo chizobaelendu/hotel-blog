@@ -47,7 +47,7 @@
                     <li class="list-group-item">$<%= hotel.price %>/night</li>
                 </ul>
                 <!--
-                <% if( loggedInUser && hotel.creator.username === loggedInUser.username ) { %>
+                <% if( loggedInUser && (loggedInUser.username === admin) ) { %>
                 <div class="card-body">
                     <a href="/hotels/<%= hotel._id %>/edit" class="card-link d-inline btn btn-primary">Edit</a>
                     <form action="/hotels/<%= hotel._id %>/delete?_method=DELETE" method="post" class="d-inline">
