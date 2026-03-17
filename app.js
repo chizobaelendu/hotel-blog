@@ -26,8 +26,8 @@ const User = require("./models/user.js");
 const app = express();
 const port = process.env.PORT || 3030;
 
-//const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
-const mongodbUrl = "mongodb://localhost:27017/hotelapp";
+const mongodbUrl = process.env.MONGODB_CONNECTION_STRING;
+//const mongodbUrl = "mongodb://localhost:27017/hotelapp";
 mongoose.connect(mongodbUrl , {
     useNewUrlParser: true,
     //Deprecated
