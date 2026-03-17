@@ -4,12 +4,8 @@ body {
     box-shadow: inset 0 0 5rem rgba(0, 0, 0, 0.5); /*shadow on all edges*/
 }
 
-.indexshowreview {
-    width: 70%;
-}
-
-.cover-container {
-    max-width: ;
+#cluster-map {
+    height: 350px;
 }
 
 .nav-link {
