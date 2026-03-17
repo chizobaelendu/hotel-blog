@@ -45,7 +45,7 @@
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item"><%= hotel.location %></li>
                         <li class="list-group-item">Created by <%= hotel.creator.username %></li>
-                        <li class="list-group-item">$<%= hotel.price %>/night</li>
+                        <li class="list-group-item">#<%= hotel.price %>/night</li>
                     </ul>
                     <% if( loggedInUser && (loggedInUser.username === admin) ) { %> 
                     <div class="card-body">
@@ -55,9 +55,11 @@
                         </form>
                     </div>
                     <% } %>
+                    <!--
                     <div class="card-footer">
                         5 days ago
                     </div>
+                    -->
                 </div>
             </div>
                 
@@ -108,9 +110,9 @@
                         </p>
                         <p class="card-text"><%= review.body %></p>
                         <% if( loggedInUser && review.creator.username === loggedInUser.username ) { %>
-                        <form action="/hotels/<%= hotel._id %>/reviews/<%= review._id %>/delete?_method=DELETE" method="post">
+                        <a href="/hotels/<%= hotel._id %>/reviews/<%= review._id %>/edit" class="btn btn-primary py-1 px-2">Edit</a>
+                        <form action="/hotels/<%= hotel._id %>/reviews/<%= review._id %>/delete?_method=DELETE" method="post" class="d-inline">
                             <button class="btn btn-sm btn-danger">Delete</button>
-                            <a href="/hotels/<%= hotel._id %>/reviews/<%= review._id %>/edit" class="btn btn-primary py-1 px-1">Edit</a>
                         </form>
                         <% } %>
                     </div>

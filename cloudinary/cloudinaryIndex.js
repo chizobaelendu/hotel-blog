@@ -11,7 +11,7 @@ const cloudinaryStorage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: {
         folder: "hotel",
-        allowedFormats: ["jpeg", "jpg", "png", "exe", "pdf"]
+        allowedFormats: ["jpeg", "jpg", "webp", "png", "exe", "pdf"]
     }
 });
 
