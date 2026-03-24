@@ -24,14 +24,14 @@
                 <form action="/hotels/<%= hotel._id %>/edit?_method=PUT" method="post" novalidate class="needs-validation text-white" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
-                        <input type="text" id="name" name="name" class="form-control" placeholder="<%= hotel.name %>" required>
+                        <input type="text" id="name" name="name" class="form-control" value="<%= hotel.name %>" required>
                         <div class="valid-feedback">
                             Looks good!
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="location" class="form-label">Location</label>
-                        <input type="text" id="location" name="location" class="form-control" placeholder="<%= hotel.location %>" required>
+                        <input type="text" id="location" name="location" class="form-control" value="<%= hotel.location %>" required>
                         <div class="valid-feedback">
                             Looks good!
                         </div>
@@ -40,7 +40,7 @@
                         <label for="price" class="form-label">Price (/night)</label>
                         <div class="input-group">
                             <span class="input-group-text">#</span>
-                            <input type="number" name="price" class="form-control" id="price" placeholder="<%= hotel.price %>" aria-label="Amount (to the nearest dollar)" required>
+                            <input type="number" name="price" class="form-control" id="price" value="<%= hotel.price %>" aria-label="Amount (to the nearest dollar)" required>
                         </div>
                         <div class="valid-feedback">
                             Looks good!
@@ -48,7 +48,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
-                        <textarea type="text" id="description" name="description" class="form-control" placeholder="<%= hotel.description %>" required></textarea>
+                        <textarea type="text" id="description" name="description" class="form-control" value="<%= hotel.description %>" required></textarea>
                         <div class="valid-feedback">
                             Looks good!
                         </div>
